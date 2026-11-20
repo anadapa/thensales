@@ -11,6 +11,16 @@ export type Modal =
   | { type: 'task-owner'; id: string }
   | { type: 'task' | 'activity-edit'; id: string }
   | { type: 'confirm'; title: string; description: string; action: () => void }
-export type CRM = { state: State; user: UserId; send: (command: Command) => State | undefined; open: (modal: Modal) => void; navigate: (path: string) => void }
+export type CRM = {
+  state: State
+  user: UserId
+  send: (command: Command) => State | undefined
+  open: (modal: Modal) => void
+  navigate: (path: string) => void
+}
 export const CRMContext = createContext<CRM | null>(null)
-export function useCRM() { const context = useContext(CRMContext); if (!context) throw new Error('Falta el contexto CRM.'); return context }
+export function useCRM() {
+  const context = useContext(CRMContext)
+  if (!context) throw new Error('Falta el contexto CRM.')
+  return context
+}

@@ -19,15 +19,15 @@ CRM interno navegable en React, TypeScript, Vite y Tailwind. Exclusivamente dato
 
 ## Matriz de permisos
 
-| Acción | Analía | María Amelia / Ramiro |
-| --- | --- | --- |
-| Ver datos e indicadores | Todo | Todo |
-| Crear empresa | Sí, asigna responsable | Sí, a sí mismo |
-| Editar empresa y contactos | Todo | Empresa propia |
-| Registrar actividad / tarea | Cualquier empresa | Cualquier empresa; responsable propio |
-| Editar / completar actividad o tarea | Todo | Propia |
-| Crear / editar / mover / reabrir oportunidad | Todo | Propia; creación en empresa propia |
-| Reasignar, archivar y administrar servicios | Sí, con confirmación para reasignar y archivar | No |
+| Acción                                       | Analía                                         | María Amelia / Ramiro                 |
+| -------------------------------------------- | ---------------------------------------------- | ------------------------------------- |
+| Ver datos e indicadores                      | Todo                                           | Todo                                  |
+| Crear empresa                                | Sí, asigna responsable                         | Sí, a sí mismo                        |
+| Editar empresa y contactos                   | Todo                                           | Empresa propia                        |
+| Registrar actividad / tarea                  | Cualquier empresa                              | Cualquier empresa; responsable propio |
+| Editar / completar actividad o tarea         | Todo                                           | Propia                                |
+| Crear / editar / mover / reabrir oportunidad | Todo                                           | Propia; creación en empresa propia    |
+| Reasignar, archivar y administrar servicios  | Sí, con confirmación para reasignar y archivar | No                                    |
 
 Los permisos se validan también en las operaciones del modelo, no solo ocultando botones. No son una barrera de seguridad real en frontend.
 
@@ -54,7 +54,7 @@ Acciones frecuentes: abrir formulario y guardar; ingresar campos no cuenta como 
 - **S03 · Alcance de propiedad:** usuarios no administradores crean oportunidades solo en empresas propias. Pueden colaborar en cualquier empresa mediante actividades y tareas propias. Solo Analía elige otro responsable.
 - **S04 · Descartar:** cancela las tareas pendientes de la empresa con evento de auditoría; reactivar no las restablece, y la empresa aparece sin próximo paso. No se registran actividades nuevas en descartadas hasta reactivar.
 - **S05 · Cliente:** conservar cliente al reabrir o perder otra oportunidad; no se deshace la relación comercial por un cambio del pipeline. No se puede degradar cliente mediante el formulario de calificación.
-- **S06 · Archivo:** no archivar empresas con oportunidades abiertas; archivar empresa oculta sus contactos, actividades, tareas y oportunidades de las vistas operativas e indicadores, conservando registros en memoria. No se implementa papelera ni restauración en esta etapa. Archivar un contacto u oportunidad conserva sus referencias en el historial. Archivar una tarea la excluye de pendientes sin borrar su actividad previa.
+- **S06 · Archivo:** no archivar empresas con oportunidades abiertas; archivar empresa oculta sus contactos, actividades, tareas y oportunidades de las vistas operativas e indicadores, conservando registros en memoria. No se implementa papelera ni restauración en esta etapa. Archivar un contacto u oportunidad conserva sus referencias en el historial. Archivar una tarea la excluye de pendientes sin borrar su actividad previa; no se puede archivar la última tarea pendiente de una empresa activa: se debe agendar otra o descartar la empresa.
 - **S07 · Duplicados:** normalizar protocolo, www, mayúsculas, puerto y ruta. Los dominios genéricos no disparan coincidencia. Comparación de nombre sin acentos, puntuación y sufijos societarios, con similitud de edición ≥ 0,85. Revisar contra registros existentes no archivados y filas previas válidas del mismo archivo. Advertencias en alta manual; exclusión inicial en importación, con inclusión explícita permitida. No fusionar automáticamente.
 - **S08 · CSV:** UTF-8, coma o punto y coma, encabezados exactos, comillas escapadas, saltos de línea y BOM admitidos. Columnas: empresa, web, sector, origen, responsable, contacto_nombre, contacto_cargo, contacto_correo, contacto_linkedin. Máximo 1 MB / 500 filas. Un contacto parcial exige nombre. Correo y URL se validan. No se interpretan fórmulas ni se ejecuta contenido.
 - **S09 · Indicadores:** período afecta actividades y cierres reales; distribución y valor del pipeline y tareas son una foto actual. Monedas no se suman entre sí. Importe sin estimar cuenta como oportunidad pero aporta cero al valor y se muestra como «Sin estimar».

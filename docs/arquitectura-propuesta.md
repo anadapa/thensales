@@ -27,15 +27,15 @@ flowchart LR
 
 Propuesta propia basada en la [documentación oficial de RLS](https://supabase.com/docs/guides/database/postgres/row-level-security): habilitar RLS en toda tabla expuesta y configurar también privilegios SQL. Usar `auth.uid()` como identidad; el rol vive en una tabla de perfiles protegida y no en metadatos editables por el usuario. No exponer claves de servicio al navegador.
 
-| Tabla / operación | Política propuesta |
-| --- | --- |
-| Lectura | Usuarios autenticados del equipo; vistas operativas excluyen archivos. Revisión de archivados solo para administradora en una futura papelera. |
-| Empresas | Insertar a nombre propio o administradora; actualizar propia o administradora, sin posibilidad de reasignar mediante UPDATE ordinario. |
-| Contactos | Propiedad derivada de empresa, validada por FK y RLS. |
+| Tabla / operación    | Política propuesta                                                                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lectura              | Usuarios autenticados del equipo; vistas operativas excluyen archivos. Revisión de archivados solo para administradora en una futura papelera.                                 |
+| Empresas             | Insertar a nombre propio o administradora; actualizar propia o administradora, sin posibilidad de reasignar mediante UPDATE ordinario.                                         |
+| Contactos            | Propiedad derivada de empresa, validada por FK y RLS.                                                                                                                          |
 | Actividades / tareas | Cualquier miembro crea sobre empresa activa. Autor autenticado obligatorio; edición propia. Completar tarea mediante función atómica que crea actividad y próximo seguimiento. |
-| Oportunidades | Propia o administradora. Función de transición valida importe, moneda, servicio, fechas, pérdida, reapertura y promoción a cliente. |
-| Administración | Servicios y reasignaciones solo por administradora; impedir autoascenso de rol. |
-| Archivo / historial | DELETE revocado. Archivo por función autorizada; historial solo inserción del servidor, sin UPDATE/DELETE del cliente. |
+| Oportunidades        | Propia o administradora. Función de transición valida importe, moneda, servicio, fechas, pérdida, reapertura y promoción a cliente.                                            |
+| Administración       | Servicios y reasignaciones solo por administradora; impedir autoascenso de rol.                                                                                                |
+| Archivo / historial  | DELETE revocado. Archivo por función autorizada; historial solo inserción del servidor, sin UPDATE/DELETE del cliente.                                                         |
 
 Implementar comprobaciones de rol tanto en `USING` como en `WITH CHECK` cuando corresponda. RLS por fila no alcanza para evitar cambiar columnas sensibles como propietario: restringir privilegios por columna y usar funciones controladas. Funciones `SECURITY INVOKER` por defecto; si es indispensable `SECURITY DEFINER`, fijar `search_path`, validar identidad explícitamente y restringir ejecución. No confiar en el actor enviado por frontend.
 
@@ -51,11 +51,11 @@ Usar UUID para claves; NUMERIC para importes (evitar flotantes), DATE para venci
 
 Para la SPA propongo evaluar Cloudflare Pages y Workers Static Assets antes de elegir; ambos separan hosting estático de Supabase. No se necesita SSR en este CRM. Un dominio propio y su registro se presupuestan aparte.
 
-| Servicio | Referencia gratuita publicada al consultar | Qué verificar antes de contratar |
-| --- | --- | --- |
-| Supabase Free | 500 MB de base, 50.000 usuarios activos mensuales, 5 GB de egreso, 1 GB de archivos, 2 proyectos activos. Pausa tras una semana de inactividad. No incluye backups automáticos ni PITR. | Aplicación de cupos por organización/proyecto, reactivación, región, política de respaldo y requisitos operativos. |
-| Cloudflare Pages Free | 500 builds/mes, un build simultáneo, 20.000 archivos por sitio y 25 MiB por archivo. Funciones consumen cuota de Workers. | Límites vigentes, integración con repositorio, reglas SPA, cabeceras, costos si se agregan funciones. |
-| Workers Static Assets | Solicitudes que sirven assets estáticos gratuitas e ilimitadas; ejecución del Worker tiene facturación separada. | Cantidad/tamaño de archivos, cuota de requests y CPU de funciones si se usan, builds y uso de `run_worker_first`. |
+| Servicio              | Referencia gratuita publicada al consultar                                                                                                                                              | Qué verificar antes de contratar                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Supabase Free         | 500 MB de base, 50.000 usuarios activos mensuales, 5 GB de egreso, 1 GB de archivos, 2 proyectos activos. Pausa tras una semana de inactividad. No incluye backups automáticos ni PITR. | Aplicación de cupos por organización/proyecto, reactivación, región, política de respaldo y requisitos operativos. |
+| Cloudflare Pages Free | 500 builds/mes, un build simultáneo, 20.000 archivos por sitio y 25 MiB por archivo. Funciones consumen cuota de Workers.                                                               | Límites vigentes, integración con repositorio, reglas SPA, cabeceras, costos si se agregan funciones.              |
+| Workers Static Assets | Solicitudes que sirven assets estáticos gratuitas e ilimitadas; ejecución del Worker tiene facturación separada.                                                                        | Cantidad/tamaño de archivos, cuota de requests y CPU de funciones si se usan, builds y uso de `run_worker_first`.  |
 
 Las cifras anteriores provienen de [precios de Supabase](https://supabase.com/pricing), [límites de Pages](https://developers.cloudflare.com/pages/platform/limits/) y [facturación de Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Deben reconfirmarse al comenzar la siguiente etapa; no constituyen garantía de costo ni disponibilidad. Para continuidad comercial, presupuestar un plan sin pausa y respaldos comprobados en lugar de asumir operación indefinida gratuita.
 

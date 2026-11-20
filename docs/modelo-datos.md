@@ -4,17 +4,17 @@ Modelo previo a la implementación; versión 20/11/2026. Los objetos viven en me
 
 ## Entidades
 
-| Entidad | Campos principales y restricciones |
-| --- | --- |
-| Usuario | id, nombre, rol: administradora / consultora / prospección. Tres usuarios fijos. |
-| Servicio | id, nombre único, activo. Desactivar preserva referencias. |
-| Empresa | id, nombre, web, sector, origen, responsableId obligatorio, estado, necesidad, servicioInteresId opcional, decisorIdentificado, motivoDescarte, createdAt, archivedAt opcional. Prospecto es estado, no otra entidad. |
-| Contacto | id, empresaId, nombre, cargo, correo, linkedin, archivedAt. Responsable derivado de empresa. |
-| Actividad | id, empresaId, contactoId y oportunidadId opcionales, responsableId (autor), tipo, resultado, próximaAcciónOriginal, fechaOriginal, occurredAt, archivedAt. Se crea atómicamente junto con el seguimiento cuando la empresa está activa. Correcciones auditadas conservan el seguimiento original. |
-| Tarea | id, empresaId, contactoId y oportunidadId opcionales, responsableId, acción, fecha, estado pendiente / completada / cancelada, actividadOrigenId opcional, completedAt y archivedAt opcionales. |
-| Oportunidad | id, empresaId, título, servicioId, importe nullable, moneda ARS / USD, fechaEstimada, etapa Diagnóstico / Propuesta / Negociación / Ganada / Perdida, responsableId, fechaCierre, motivoPerdida, notaPerdida, createdAt, archivedAt. |
-| EventoHistorial | id, empresaId, actorId, timestamp, tipo, detalle, oportunidadId opcional. Inmutable; auditoría de altas, cambios, reasignación, archivo, estados y cierres. |
-| FilaImportación | Temporal: número, valores CSV, errores, posiblesDuplicados, seleccionada. No se conserva tras recargar. |
+| Entidad         | Campos principales y restricciones                                                                                                                                                                                                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Usuario         | id, nombre, rol: administradora / consultora / prospección. Tres usuarios fijos.                                                                                                                                                                                                                   |
+| Servicio        | id, nombre único, activo. Desactivar preserva referencias.                                                                                                                                                                                                                                         |
+| Empresa         | id, nombre, web, sector, origen, responsableId obligatorio, estado, necesidad, servicioInteresId opcional, decisorIdentificado, motivoDescarte, createdAt, archivedAt opcional. Prospecto es estado, no otra entidad.                                                                              |
+| Contacto        | id, empresaId, nombre, cargo, correo, linkedin, archivedAt. Responsable derivado de empresa.                                                                                                                                                                                                       |
+| Actividad       | id, empresaId, contactoId y oportunidadId opcionales, responsableId (autor), tipo, resultado, próximaAcciónOriginal, fechaOriginal, occurredAt, archivedAt. Se crea atómicamente junto con el seguimiento cuando la empresa está activa. Correcciones auditadas conservan el seguimiento original. |
+| Tarea           | id, empresaId, contactoId y oportunidadId opcionales, responsableId, acción, fecha, estado pendiente / completada / cancelada, actividadOrigenId opcional, completedAt y archivedAt opcionales.                                                                                                    |
+| Oportunidad     | id, empresaId, título, servicioId, importe nullable, moneda ARS / USD, fechaEstimada, etapa Diagnóstico / Propuesta / Negociación / Ganada / Perdida, responsableId, fechaCierre, motivoPerdida, notaPerdida, createdAt, archivedAt.                                                               |
+| EventoHistorial | id, empresaId, actorId, timestamp, tipo, detalle, oportunidadId opcional. Inmutable; auditoría de altas, cambios, reasignación, archivo, estados y cierres.                                                                                                                                        |
+| FilaImportación | Temporal: número, valores CSV, errores, posiblesDuplicados, seleccionada. No se conserva tras recargar.                                                                                                                                                                                            |
 
 Actividades y eventos se combinan en una cronología por empresa, descendente. Registrar una actividad genera un solo elemento cronológico; sus metadatos y la tarea asociada se conservan por separado.
 
